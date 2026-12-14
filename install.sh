@@ -1,12 +1,22 @@
 #!/usr/bin/env bash
 # Installs the agent factory into a git repo: ./install.sh [path-to-repo]   (defaults to where you are)
+# Or from anywhere inside a repo:
+#   curl -fsSL https://raw.githubusercontent.com/ofgrenudo/agent-factory/main/install.sh | bash
 # Safe to re-run. It only writes files, it never commits or pushes.
 set -euo pipefail
-src="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/template"
 
 for tool in git jq; do
   command -v "$tool" >/dev/null || { echo "Missing $tool. Install it and re-run." >&2; exit 1; }
 done
+
+self="${BASH_SOURCE[0]:-}"   # empty when piped from curl
+if [ -n "$self" ] && [ -d "$(dirname "$self")/template" ]; then
+  src="$(cd "$(dirname "$self")" && pwd)/template"
+else
+  dl=$(mktemp -d); trap 'rm -rf "$dl"' EXIT
+  curl -fsSL https://github.com/ofgrenudo/agent-factory/archive/refs/heads/main.tar.gz | tar -xz -C "$dl" --strip-components=1
+  src="$dl/template"
+fi
 
 cd "${1:-.}"
 # Always target the main checkout, even if you point this at a worktree.

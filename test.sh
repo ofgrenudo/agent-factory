@@ -8,6 +8,9 @@ git -c user.email=t@t -c user.name=t commit -q --allow-empty -m init
 
 bash "$here/install.sh" >/dev/null
 bash "$here/install.sh" >/dev/null   # twice on purpose
+# piped like curl | bash, from a subfolder (downloads the templates from GitHub)
+(mkdir -p sub/dir && cd sub/dir && bash < "$here/install.sh" >/dev/null)
+[ ! -e sub/dir/AGENTS.md ]
 [ "$(grep -c factory:rules AGENTS.md)" = 1 ]
 [ "$(jq '.hooks.PreToolUse | length' .claude/settings.json)" = 1 ]
 git check-ignore -q .factory/ledger/manager.md
