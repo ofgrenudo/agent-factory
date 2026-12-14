@@ -7,6 +7,12 @@
 - Use mermaid diagrams for workflows and user stories.
 - Say when you're unsure instead of guessing.
 - Never push to the default branch. Only the Manager merges.
+- Screenshots never go on the default branch or a PR branch. When asked for one:
+  1. Check it shows no tokens, passwords, personal data or private URLs.
+  2. In a separate worktree, commit it to the `agent-factory/screenshots` branch under `shots/<issue#>/`
+     (create the branch as an empty orphan if it doesn't exist) and push it.
+  3. Embed it pinned to that commit, so the link never breaks:
+     `![what it shows](https://github.com/<owner>/<repo>/blob/<commit sha>/shots/<issue#>/<file>?raw=true)`
 
 # CEO coding restrictions
 <!-- factory:draft-me  The Senior Dev fills this in from the repo on the first run, the CEO approves it, then this line goes. -->
